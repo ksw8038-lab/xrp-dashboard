@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>XRP Wallet & Dashboard</title>
+    
+    <!-- SEO & Meta -->
+    <meta name="description" content="Premium XRP Mobile Dashboard">
+    <meta name="theme-color" content="#0d1117">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=User&background=232D3F&color=fff&rounded=true" alt="User Profile" class="avatar">
+                <div class="greeting">
+                    <span class="greeting-text">환영합니다!</span>
+                    <span class="user-name">투자자님</span>
+                </div>
+            </div>
+            <button class="btn-icon" aria-label="Notifications">
+                <i class="ph ph-bell"></i>
+                <span class="badge"></span>
+            </button>
+        </header>
+
+        <!-- Real-time News -->
+        <section class="news-section" id="news-section">
+            <div class="section-header">
+                <h3>XRP 실시간 뉴스</h3>
+                <button class="btn-text">더보기</button>
+            </div>
+            <div class="news-list" id="news-container">
+                <div class="news-loading">뉴스를 불러오는 중입니다...</div>
+            </div>
+        </section>
+
+        <!-- Market Overview (Real-time price) -->
+        <section class="market-overview" id="chart-section">
+            <div class="section-header">
+                <h3>XRP 실시간 시세</h3>
+                <span class="live-indicator"><span class="dot"></span>Live</span>
+            </div>
+            
+            <div class="price-display">
+                <div class="current-price" id="xrp-price">₩ 0.00</div>
+                <div class="price-change positive" id="xrp-change">
+                    <i class="ph ph-trend-up"></i> 0.00%
+                </div>
+            </div>
+
+            <!-- Chart Container -->
+            <div class="chart-container glass-panel">
+                <canvas id="xrpChart"></canvas>
+                <div class="chart-filters">
+                    <button class="filter-btn active">1H</button>
+                    <button class="filter-btn">1D</button>
+                    <button class="filter-btn">1W</button>
+                    <button class="filter-btn">1M</button>
+                    <button class="filter-btn">1Y</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- On-chain Metrics & ETF (Daily Sync) -->
+        <section class="onchain-metrics" id="onchain-section">
+            <div class="section-header">
+                <h3>핵심 온체인 & ETF 동향</h3>
+                <button class="btn-text" id="sync-status">일간 동기화 🔄</button>
+            </div>
+            
+            <div class="metrics-grid">
+                <!-- Metric 1: ETF Inflow -->
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon etf">
+                        <i class="ph ph-bank"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">ETF 일일 순유입</span>
+                        <h4 class="metric-value positive" id="metric-etf">불러오는 중...</h4>
+                    </div>
+                </div>
+                
+                <!-- Metric 2: Active Addresses -->
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon active-users">
+                        <i class="ph ph-users-three"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">24H 활성 주소</span>
+                        <h4 class="metric-value" id="metric-addresses">불러오는 중...</h4>
+                    </div>
+                </div>
+                
+                <!-- Metric 3: Whale Movements -->
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon whale">
+                        <i class="ph ph-waves"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">고래 이동 (대량 이체)</span>
+                        <h4 class="metric-value" id="metric-whale">불러오는 중...</h4>
+                    </div>
+                </div>
+                
+                <!-- Metric 4: Daily TPS -->
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon tps">
+                        <i class="ph ph-lightning"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">일간 평균 TPS</span>
+                        <h4 class="metric-value" id="metric-tps">불러오는 중...</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-panel">
+            <a href="#" class="nav-item active">
+                <i class="ph ph-squares-four"></i>
+                <span>대시보드</span>
+            </a>
+            <a href="#chart-section" class="nav-item">
+                <i class="ph ph-chart-line-up"></i>
+                <span>시세 차트</span>
+            </a>
+            <a href="#news-section" class="nav-item">
+                <i class="ph ph-newspaper"></i>
+                <span>실시간 뉴스</span>
+            </a>
+            <a href="#onchain-section" class="nav-item">
+                <i class="ph ph-cube"></i>
+                <span>온체인</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
